@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Can three harbour robots finish the shift if a lane closes?
+
+00:00:04.000 --> 00:00:08.000
+On an open quay, the blue robot takes 16 simulated seconds.
+
+00:00:08.000 --> 00:00:12.000
+Close the central lane. The fleet plans its routes again.
+
+00:00:12.000 --> 00:00:17.000
+The blue robot takes a bypass. Its trip now takes 22 seconds.
+
+00:00:17.000 --> 00:00:22.000
+The two outer routes still take 16 seconds each.
+
+00:00:22.000 --> 00:00:26.000
+The last delivery sets the completion time for the whole shift.
+
+00:00:26.000 --> 00:00:31.000
+Reopen the lane. The direct route saves six seconds.
+
+00:00:31.000 --> 00:00:36.000
+Explore five experiments in this fictional harbour.
+

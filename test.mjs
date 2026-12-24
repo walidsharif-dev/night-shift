@@ -84,3 +84,32 @@ test('Reassignment, stopped vehicles and congestion preserve occupancy and trace
   assert.equal(sealed.delivered,2);
   assert.equal(sealed.duration,40);
 });
+
+test('Dispatch order changes recovery for four of 65 single lane closures', () => {
+  const fleet = simulate().robots;
+  const endpoints = new Set(fleet.flatMap(r => [r.start.join(','), r.goal.join(',')]));
+  let cases = 0;
+  const missed = [];
+  for (let x = 0; x <= 16; x++) {
+    for (let y = 1; y <= 7; y++) {
+      if (!lane(x, y) || endpoints.has(x + ',' + y)) continue;
+      const run = simulate({blocks: [[x, y]]});
+      if (run.delivered < 3) {
+        missed.push([x, y]);
+        assert.deepEqual(run.robots.map(r => r.status), ['Delivered', 'Deadlock', 'Delivered']);
+        const alternative = dispatch([fleet[1], fleet[2], fleet[0]],
+          (u, v) => lane(u, v) && !(u === x && v === y), run.limit);
+        assert.deepEqual(alternative.map(r => r.arrival), [22, 16, 20]);
+        collisionFree(alternative, run.limit);
+      }
+      collisionFree(run.robots, run.limit);
+      for (const r of run.robots) {
+        assert.ok(!r.path.some(([u, v]) => u === x && v === y));
+        assert.deepEqual(r.path.at(-1), r.arrival === null ? r.start : r.goal);
+      }
+      cases++;
+    }
+  }
+  assert.equal(cases, 65);
+  assert.deepEqual(missed, [[12, 1], [13, 1], [14, 1], [15, 1]]);
+});

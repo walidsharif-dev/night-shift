@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How dispatch order changes delivery | Night Shift · Walid Sharif</title>
+<meta name="description" content="Compare six dispatch orders across 65 single closures. Explore where three simulated robots get stuck and download the 390 runs behind the map.">
+<link rel="canonical" href="https://walidsharif-dev.github.io/night-shift/dispatch.html">
+<meta property="og:type" content="article"><meta property="og:title" content="When a better route makes a worse rule">
+<meta property="og:description" content="One closed lane, six dispatch orders and 390 simulated shifts. Explore the results.">
+<meta property="og:url" content="https://walidsharif-dev.github.io/night-shift/dispatch.html">
+<meta property="og:image" content="https://walidsharif-dev.github.io/night-shift/media/cover.jpg">
+<meta property="og:image:alt" content="The fictional Night Shift harbour with three robot routes">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{background:#060c15;color:#f6f4ea;margin:auto;width:min(94%,1000px);font:18px/1.55 system-ui,sans-serif}a{color:#89d2ff;text-underline-offset:4px}nav,footer{display:flex;gap:14px;justify-content:space-between;padding:22px 0;border-bottom:1px solid #253549;flex-wrap:wrap;font-size:16px}
+article{max-width:770px;margin:auto}h1{font-size:clamp(42px,7vw,77px);letter-spacing:-.057em;line-height:1.04;margin:44px 0 20px}em{color:#ffc570;font-family:Georgia,serif;font-weight:400}p{color:#c6d4e6}h2{font-size:1.58rem;line-height:1.2;letter-spacing:-.035em;margin-top:34px}section{border:1px solid #263d53;border-radius:18px;background:#0b1725;padding:clamp(14px,4vw,34px);margin:32px auto}label,output{display:block;font-weight:600}select{font:inherit;background:#12263a;color:white;padding:9px;border-radius:6px;border:1px solid #557086;max-width:100%;margin:8px 0 18px}
+#grid{display:grid;grid-template-columns:repeat(17,1fr);gap:clamp(1px,.37vw,5px);margin:20px 0}#grid span{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(8px,2vw,16px);border-radius:3px;font-weight:bold;color:#07121d;font-variant-numeric:tabular-nums}
+.end{background:#354a60;color:white!important}.miss{background:#ffc570}.done{background:#83d6ff}.late{background:#c8b3ff}
+aside{font-size:15px;color:#c8d7eb;line-height:1.55}table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:12px 6px;border-bottom:1px solid #26384e}strong{color:#f6f4ea}footer{margin-top:36px;border-top:1px solid #264058;border-bottom:0}:focus-visible{outline:3px solid #ffc570;outline-offset:4px}
+@media(max-width:500px){body{font-size:16px}table{font-size:14px}td,th{padding:9px 3px}article{margin:0 7px}}
+</style></head>
+<body><nav><a href="index.html">Night Shift</a><a href="https://walidsharif.com/">Walid Sharif</a></nav>
+<main><article><h1>When a better route<br>makes a <em>worse rule</em></h1>
+<p>In this fictional harbour, moving one robot to the front of the queue rescued four shifts. Then we tried the same rule across the whole quay. It lost eight other shifts.</p>
+<p>Each robot reserves lane cells as it plans a route. The next robot has to work around those reservations. A robot that plans first can leave a later one with nowhere to go.</p></article>
+<section id="chart" hidden><label for="order">Which robot plans first?</label><select id="order"><option value="123">01, 02, 03 (default)</option><option value="132">01, 03, 02</option><option value="213">02, 01, 03</option><option value="231">02, 03, 01</option><option value="312">03, 01, 02</option><option value="321">03, 02, 01</option><option value="best">Fastest complete order per closure</option></select>
+<output id="summary" aria-live="polite"></output><div id="grid" role="img"></div>
+<aside>Each square shows the result of blocking just that cell. Numbers give the final delivery time in simulated seconds. An × means the shift was incomplete. A dash marks a protected endpoint. Columns begin at 0 on the left. The first row is 1.</aside>
+<aside id="missed"></aside></section>
+<article><h2>Try the failure yourself</h2>
+<p>Open <a href="../detour/">Detour</a>, leave Bay 04 selected and close cell <strong>(12, 1)</strong> using the coordinate menu. Robot 02 cannot finish under the default priority. Switching the order in the comparison above to 02, 03, 01 lets all three finish in 22 seconds for that closure.</p>
+<table><thead><tr><th>Planning order</th><th>Complete shifts</th><th>Slowest finish</th></tr></thead><tbody>
+<tr><td>01, 02, 03</td><td>61 of 65</td><td>28 s</td></tr>
+<tr><td>01, 03, 02</td><td>61 of 65</td><td>28 s</td></tr>
+<tr><td>02, 01, 03</td><td>57 of 65</td><td>28 s</td></tr>
+<tr><td>02, 03, 01</td><td>57 of 65</td><td>22 s</td></tr>
+<tr><td>03, 01, 02</td><td>57 of 65</td><td>28 s</td></tr>
+<tr><td>03, 02, 01</td><td>57 of 65</td><td>22 s</td></tr>
+<tr><td>Best per closure</td><td>65 of 65</td><td>22 s</td></tr>
+</tbody></table>
+<h2>How to read the result</h2><p>The map has 71 lane cells. Six are starts or destinations. We closed each of the remaining 65 cells in turn and ran all six priority orders with a 40-second limit. Slowest finish excludes incomplete shifts. That matters when a seemingly faster rule also fails more often.</p>
+<p>The final row selects the fastest completed run after comparing all six possibilities for a known closure. The browser simulator still uses the default order. This comparison covers one map with fixed speeds and point vehicles. It offers no estimate of operational safety or performance in a working port.</p>
+<h2>Reproduce all 390 runs</h2><p>Run <code>node benchmark.mjs --csv</code> in the Night Shift repository with Node.js 24. Each row is one blocked cell, each three-digit column is a planning order, and blanks mark incomplete shifts.</p>
+<p><a href="closures.csv" download>Download results</a> · <a href="https://github.com/walidsharif-dev/night-shift/blob/main/benchmark.mjs">Review the calculation</a></p></article></main>
+<footer><a href="watch.html">Watch the simulation</a><a href="index.html">Back to Night Shift</a></footer>
+<script>
+const raw="x,y,123,132,213,231,312,321,best\n0,2,16,16,16,16,16,16,16\n0,3,16,16,16,16,16,16,16\n0,5,16,16,16,16,16,16,16\n0,6,16,16,16,16,16,16,16\n1,1,22,22,,,22,,22\n1,4,22,22,22,22,22,22,22\n1,7,22,22,22,,,,22\n2,1,22,22,,,22,,22\n2,4,22,22,22,22,22,22,22\n2,7,22,22,22,,,,22\n3,1,22,22,,,22,,22\n3,4,22,22,22,22,22,22,22\n3,7,22,22,22,,,,22\n4,1,22,22,,,22,,22\n4,2,16,16,16,16,16,16,16\n4,3,16,16,16,16,16,16,16\n4,4,22,22,22,22,28,22,22\n4,5,16,16,16,16,16,16,16\n4,6,16,16,16,16,16,16,16\n4,7,22,22,22,,,,22\n5,1,22,22,22,22,22,22,22\n5,4,22,22,22,22,22,22,22\n5,7,22,22,22,22,22,22,22\n6,1,22,22,22,22,22,22,22\n6,4,22,22,22,22,22,22,22\n6,7,22,22,22,22,22,22,22\n7,1,22,22,22,22,22,22,22\n7,4,22,22,22,22,22,22,22\n7,7,22,22,22,22,22,22,22\n8,1,22,22,22,22,22,22,22\n8,2,16,16,16,16,16,16,16\n8,3,16,16,16,16,16,16,16\n8,4,22,22,22,22,22,22,22\n8,5,16,16,16,16,16,16,16\n8,6,16,16,16,16,16,16,16\n8,7,28,28,28,22,22,22,22\n9,1,22,22,22,22,22,22,22\n9,4,22,22,22,22,22,22,22\n9,7,28,28,28,22,22,22,22\n10,1,22,22,22,22,22,22,22\n10,4,22,22,22,22,22,22,22\n10,7,28,28,28,22,22,22,22\n11,1,22,22,22,22,22,22,22\n11,4,22,22,22,22,22,22,22\n11,7,28,28,28,22,22,22,22\n12,1,,,22,22,,22,22\n12,2,16,16,16,16,16,16,16\n12,3,16,16,16,16,16,16,16\n12,4,22,22,,22,22,22,22\n12,5,16,16,16,16,16,16,16\n12,6,16,16,16,16,16,16,16\n12,7,28,28,28,22,22,22,22\n13,1,,,22,22,,22,22\n13,4,22,22,,22,22,22,22\n13,7,22,22,22,22,22,22,22\n14,1,,,22,22,,22,22\n14,4,22,22,,22,22,22,22\n14,7,22,22,22,22,22,22,22\n15,1,,,22,22,,22,22\n15,4,22,22,,22,22,22,22\n15,7,22,22,22,22,22,22,22\n16,2,16,16,16,16,16,16,16\n16,3,16,16,16,16,16,16,16\n16,5,16,16,16,16,16,16,16\n16,6,16,16,16,16,16,16,16"
+const [head,...runs]=raw.split('\n').map(line=>line.split(','))
+const chart=document.querySelector('#chart'),grid=document.querySelector('#grid'),order=document.querySelector('#order')
+function draw(){
+ const i=head.indexOf(order.value), missing=runs.filter(r=>!r[i]).map(r=>'('+r[0]+', '+r[1]+')')
+ const summary=(runs.length-missing.length)+' of 65 shifts completed. Slowest finish '+Math.max(...runs.map(r=>Number(r[i])))+' s.'
+ document.querySelector('#summary').textContent=summary
+ const message=missing.length?'Incomplete at '+missing.join(', ')+'.':'All closures have a complete schedule.'
+ document.querySelector('#missed').textContent=message
+ grid.setAttribute('aria-label',summary+' '+message)
+ grid.replaceChildren()
+ for(let y=1;y<=7;y++)for(let x=0;x<=16;x++){
+   const s=document.createElement('span'),r=runs.find(a=>+a[0]===x&&+a[1]===y)
+   if(r){s.textContent=r[i]||'×';s.className=r[i]?(+r[i]>22?'late':'done'):'miss';s.title='('+x+', '+y+') '+(r[i]?r[i]+' s':'Incomplete')}
+   else if((x===0||x===16)&&y%3===1){s.textContent='–';s.className='end'}
+   grid.append(s)
+ }
+}
+order.addEventListener('change',draw);draw();chart.hidden=false
+</script></body></html>

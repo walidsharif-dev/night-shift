@@ -1,10 +1,10 @@
-# Night Shift
+# Night Shift · Harbour robotics simulator
 
-A lane closes at midnight. Can the robots finish the shift?
+Three simulated robots share a quay. Closing the middle lane takes the blue robot from 16 to 22 seconds. Its neighbours still arrive in 16.
 
-**[Try Night Shift](https://walidsharif-dev.github.io/night-shift/)** · [Night Shift portfolio](https://walidsharif-dev.github.io/night-shift/) · [Walid Sharif](https://github.com/walidsharif-dev)
+**[Try Night Shift](https://walidsharif-dev.github.io/night-shift/)** · [Watch the 36-second film](https://walidsharif-dev.github.io/night-shift/watch.html) · [Transcript](media/TRANSCRIPT.md) · [Release notes](RELEASE.md)
 
-[![Night Shift running in a desktop browser](preview.jpg)](https://walidsharif-dev.github.io/night-shift/)
+[![An illustrated quay with three illuminated routes, cargo cranes and a ship](media/cover.jpg)](https://walidsharif-dev.github.io/night-shift/)
 
 | Experiment | The question | Explore |
 | --- | --- | --- |
@@ -22,23 +22,48 @@ A lane closes at midnight. Can the robots finish the shift?
 
 The canvas projects the Detour grid onto two sloping axes. The vessel, quay, cranes, containers, contour lines and lights form a static layer. Each animation frame projects vehicle positions interpolated from the computed route. Animation speed only affects playback. The result is measured in simulated seconds. A reduced-motion preference leaves the scene paused until requested.
 
-The homepage uses the same A* reservation engine as Detour. A snapshot is kept here so it builds independently. The integration checks compare the two copies. The illustrations in the gallery are captures from the running experiments.
+The homepage uses the same A* reservation engine as Detour. A snapshot is kept here so it builds independently. Compare the two copies when modifying either planner. The illustrations in the gallery are captures from the running experiments.
 
-The harbour is fictional. The model assumes one cell per second, fixed priorities and no acceleration or turn penalty. A useful follow-up would compare congestion under several dispatch priority orders and different shift deadlines.
+The harbour is fictional. The model assumes one cell per second, fixed priorities and no acceleration or turn penalty. The benchmark below holds the deadline at 40 seconds.
+
+## When a different dispatch order helps
+
+[Inspect the closure map](https://walidsharif-dev.github.io/night-shift/dispatch.html) or download the [full comparison](closures.csv).
+
+With Bay 04 selected, the yard has 71 lane cells. Remove the six starts and destinations from consideration. For each of the remaining 65 cells, close just that cell and run all six planning orders. This gives 390 simulated runs.
+
+| Priority choice | Shifts with three deliveries | Slowest completed shift |
+| --- | ---: | ---: |
+| 01, 02, 03 (browser default) | 61 of 65 | 28 s |
+| 02, 03, 01 | 57 of 65 | 22 s |
+| Fastest complete order for each closure | 65 of 65 | 22 s |
+
+Try closing (12, 1) in Detour. R02 cannot complete its route under the default priority. The same thing happens at (13, 1), (14, 1) and (15, 1). Giving R02 first choice and R01 last solves these four, but loses eight other shifts. The best order depends on the blockage.
+
+The comparison uses full knowledge of a single closure before planning starts. The browser still runs the original fixed order. This benchmark says nothing about reliability in a working port.
+
+Run `node benchmark.mjs` for the summary or `node benchmark.mjs --csv` for the full [results](closures.csv). Each three-digit column gives the order of the robot IDs. Values are the last delivery time in simulated seconds. A blank marks an incomplete shift. The build compares the regenerated CSV with the checked-in results.
+
 
 ## Run and verify
 
-Use Node.js 24. There are no package downloads, API keys or runtime dependencies. Run these commands from this repository.
+Use Node.js 24. The build needs no package downloads, hosted model or API key.
 
 ```sh
 node --test test.mjs verify-types.mjs
 node build.mjs
 ```
 
-Open `dist/index.html` directly for this experiment. To follow links between projects, serve sibling folders under their repository names or use the published sites. The preview in the release bundle includes all six pages in one file.
+[The model](engine.mjs) calculates the result. [The interface](app.mjs) reads inputs and draws the view. [The build](build.mjs) combines both with the styles and shell into `dist/index.html`. Open that file directly for a single experiment. For the full journey, serve sibling project folders under their repository names. [Setup and feedback](CONTRIBUTING.md) explains how.
 
-The build checks syntax, runtime data types and model behaviour before producing a self-contained HTML page. The Pages workflow tests pull requests. It publishes successful builds from main when Pages uses GitHub Actions. The standalone browser entry point is `app.mjs`, and `engine.mjs` contains the calculation model.
+[Full screenshot](preview.jpg) · [Animated excerpt](media/preview.webp) · [Download MP4](media/demo.mp4) · [English captions](media/demo.vtt)
+
+## What comes next
+
+Repeat the 65 single closures at 20 and 40 seconds. Count completed shifts by priority and separate deadlines from lost paths.
+
+[Roadmap](ROADMAP.md) · [Issues](https://github.com/walidsharif-dev/night-shift/issues) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
 
 ## Credits
 
-Part of Walid Sharif’s Night Shift, developed with AI assistance from OpenAI Codex. The fictional data, graphics and interface were created for this project. The GitHub mark identifies the profile link and belongs to GitHub. No third-party runtime libraries, tracking scripts or hosted fonts are included.
+This fictional experiment is part of [Night Shift](https://walidsharif-dev.github.io/night-shift/), a portfolio by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia. The project uses simulated data and was developed with assistance from OpenAI Codex. The GitHub mark identifies the profile link and belongs to GitHub. The recording shows the local application with simulated inputs. The code and artwork have no general reuse licence.

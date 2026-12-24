@@ -215,14 +215,14 @@ export function mount(root){
         <h1 class="h-title">Night <i>Shift</i></h1>
         <p class="h-deck">A lane closes at midnight.<br>Can the robots finish the shift?</p>
         <div class="h-actions"><button id="closure">Close the lane ${arrow}</button><a href="#experiments">Explore all five <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V18M3 11L10 18L17 11"/></svg></a></div>
-        <div class="h-data"><output id="journey" aria-live="polite"></output><a id="open-run" href="../detour/">Open Detour ↗</a></div>
+        <div class="h-data"><output id="journey" aria-live="polite"></output><a id="open-run" href="../detour/">Open Detour</a></div>
       </div>
       <div class="h-scene"><canvas width="2000" height="1480" aria-label="Three robots travel along the quayside. Close the lane to divert the blue robot."></canvas></div>
       <div class="h-transport"><span class="h-caption">Pier 06 · Simulation</span><button id="motion" aria-label="Pause animation"></button><button id="restart" aria-label="Reset simulation" title="Reset simulation"><svg fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7a7 7 0 1 1-.5 5M3 2v5h5"/></svg></button></div>
     </section>
     <section id="experiments" class="h-card-list"><div class="h-section-header"><h2>Experiments</h2><span class="h-counter">/ 05</span></div>
-    <div class="h-cards">${data.map(d=>`<article class="h-card"><div class="h-ill"><img alt="" src="${d.image}"><span class="h-num">${d.num}</span></div><h3><a href="../${d.slug}/">${d.title} <span>↗</span></a></h3><p>${d.question}</p><a class="h-link ns-code" href="https://github.com/walidsharif-dev/${d.slug}">View source ↗</a></article>`).join('')}</div></section>
-    <section class="h-about" id="about"><h2>About Walid</h2><div><p>I’m Walid Sharif, a founder in Perth. I built this virtual harbour to explore a question that comes up in every new venture. What happens when a promising idea meets a real constraint?</p><small>This is a fictional port. Its routes, costs and results are simulated.</small><a class="h-link ns-code" href="https://github.com/walidsharif-dev/night-shift">Explore the portfolio code ↗</a></div></section>
+    <div class="h-cards">${data.map(d=>`<article class="h-card"><div class="h-ill"><img alt="" src="${d.image}"><span class="h-num">${d.num}</span></div><h3><a href="../${d.slug}/">${d.title}</a></h3><p>${d.question}</p><a class="h-link ns-code" href="https://github.com/walidsharif-dev/${d.slug}">View source</a></article>`).join('')}</div></section>
+    <section class="h-about" id="about"><h2>About Walid</h2><div><p>I’m Walid Sharif, a founder in Perth. I built this virtual harbour to explore a question that comes up in every new venture. What happens when a promising idea meets a real constraint?</p><small>This is a fictional port. Its routes, costs and results are simulated.</small><a class="h-link ns-code" href="https://github.com/walidsharif-dev/night-shift">Explore the portfolio code</a><p class="h-bio-links"><a href="dispatch.html">Read the dispatch study</a> · <a href="https://walidsharif.com/">My background</a> · <a href="https://ascentborn.com/">Mentorship at Ascentborn</a></p></div></section>
     </div>`
   const $=s=>root.querySelector(s)
   const base=simulate(),changed=simulate({closed:true})

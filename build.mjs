@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
+import {copyFileSync,readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {Script} from 'node:vm'
@@ -23,3 +23,22 @@ assert.ok(!html.includes('\uFFFD'))
 mkdirSync('dist',{recursive:true})
 writeFileSync('dist/index.html',html)
 console.log('Production build ready in dist/index.html')
+
+// Keep Pages limited to the browser build and the named public media.
+const version = read('VERSION').trim()
+assert.match(version, /^\d+\.\d+\.\d+$/)
+assert.ok(read('RELEASE.md').includes('v' + version))
+assert.ok(html.includes('rel="canonical"') && html.includes('watch.html'))
+mkdirSync('dist/media', {recursive:true})
+for (const path of ['watch.html','sitemap.xml','media/demo.mp4','media/demo.vtt',
+                    'media/poster.jpg','media/cover.jpg','media/preview.webp']) {
+  copyFileSync(path, 'dist/' + path)
+}
+
+const report = execFileSync(process.execPath, ['benchmark.mjs', '--csv'], {encoding:'utf8'})
+assert.equal(report, read('closures.csv'), 'Recheck the benchmark and update closures.csv')
+
+copyFileSync('closures.csv','dist/closures.csv')
+copyFileSync('dispatch.html','dist/dispatch.html')
+const study = read('dispatch.html')
+assert.ok(study.includes(JSON.stringify(report.trim())), 'Refresh the embedded routing data')

@@ -45,6 +45,20 @@ The comparison uses full knowledge of a single closure before planning starts. T
 Run `node benchmark.mjs` for the summary or `node benchmark.mjs --csv` for the full [results](closures.csv). Each three-digit column gives the order of the robot IDs. Values are the last delivery time in simulated seconds. A blank marks an incomplete shift. The build compares the regenerated CSV with the checked-in results.
 
 
+## Does the deadline change the preferred order?
+
+Keep the 40-second planning horizon. In [closures.csv](closures.csv), count non-blank values at or below each arrival cut-off. Each column covers the same 65 closures.
+
+| Arrival cut-off | Order 123 | Order 231 | Best order for each known closure |
+| --- | ---: | ---: | ---: |
+| 20 s | 20 | 20 | 20 |
+| 22 s | 56 | 57 | 65 |
+| 40 s | 61 | 57 | 65 |
+
+The ranking reverses between 22 and 40 seconds. The difference depends on how late a delivery may be and still count. [HARBOUR 2050](https://walidsharif.com/research/harbour-2050/) asks what happens when the final crane lift also has to finish in time.
+
+[Innovation Laboratory](https://walidsharif.com/lab/)
+
 ## Run and verify
 
 Use Node.js 24. The build needs no package downloads, hosted model or API key.

@@ -17,8 +17,20 @@ article{max-width:770px;margin:auto}h1{font-size:clamp(42px,7vw,77px);letter-spa
 .end{background:#354a60;color:white!important}.miss{background:#ffc570}.done{background:#83d6ff}.late{background:#c8b3ff}
 aside{font-size:15px;color:#c8d7eb;line-height:1.55}table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:12px 6px;border-bottom:1px solid #26384e}strong{color:#f6f4ea}footer{margin-top:36px;border-top:1px solid #264058;border-bottom:0}:focus-visible{outline:3px solid #ffc570;outline-offset:4px}
 @media(max-width:500px){body{font-size:16px}table{font-size:14px}td,th{padding:9px 3px}article{margin:0 7px}}
+
+.ws-home-link{display:inline-flex;align-items:center;flex:none;vertical-align:middle;text-decoration:none;touch-action:manipulation}
+.ws-home-link .ws-home{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-width:46px;min-height:46px;padding:0 13px;border:1px solid #8defff80;border-radius:9px;color:#82f8ff;background:#090e25;font:700 15px/1.2 system-ui,sans-serif;letter-spacing:normal;text-transform:none;white-space:nowrap}
+.ws-home-link .ws-home svg{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ws-home-link:hover .ws-home,.ws-home-link:focus-visible .ws-home{color:white;background:#15274b;border-color:#72f7ff}
+.ws-home-link:focus-visible{outline:3px solid #ffc857;outline-offset:2px;border-radius:9px}
+@media(max-width:600px){.ws-home-link .ws-home{min-height:44px;min-width:44px;padding:0}.ws-home-link .ws-home span{display:none}}
+@media print{.ws-home-link .ws-home{display:none}}
+
+header nav{align-items:center}
+header .ws-home-link{gap:10px}
+@media(max-width:360px){header nav{font-size:14px;gap:8px}}
 </style></head>
-<body><nav><a href="index.html">Night Shift</a><a href="https://walidsharif.com/">Walid Sharif</a></nav>
+<body><header><nav aria-label="Portfolio"><a class="ws-home-link" href="https://walidsharif.com/" aria-label="Home · walidsharif.com" title="Back to walidsharif.com"><span class="ws-home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></span><span>Walid Sharif</span></a><a href="index.html">Night Shift</a></nav></header>
 <main><article><h1>When a better route<br>makes a <em>worse rule</em></h1>
 <p>In this fictional harbour, moving one robot to the front of the queue rescued four shifts. Then we tried the same rule across the whole quay. It lost eight other shifts.</p>
 <p>Each robot reserves lane cells as it plans a route. The next robot has to work around those reservations. A robot that plans first can leave a later one with nowhere to go.</p></article>
